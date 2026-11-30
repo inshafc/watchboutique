@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { logActivity } from '@/lib/activityLog'
+import { toLoginEmail } from '@/lib/auth'
 import BusyButton from '@/components/ui/BusyButton'
 
 // ── Palette ──────────────────────────────────────────────────────────────
@@ -131,7 +132,7 @@ export default function LeagueHome() {
     setError(null)
 
     const supabase = createClient()
-    const { error: signInError } = await supabase.auth.signInWithPassword({ email: username, password })
+    const { error: signInError } = await supabase.auth.signInWithPassword({ email: toLoginEmail(username), password })
 
     if (signInError) {
       // Back to the form with the error shown and state reset.
@@ -262,9 +263,12 @@ export default function LeagueHome() {
               <div className="flex items-center gap-2.5 transition-colors" style={{ height: 52, padding: '0 16px', border: `1px solid ${focus === 'user' ? INK : 'rgba(20,20,15,.12)'}`, borderRadius: 14, background: '#fff' }}>
                 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="rgba(20,20,15,.4)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="10" cy="7.4" r="2.9" /><path d="M4.6 16.4c.7-2.7 2.7-4.2 5.4-4.2s4.7 1.5 5.4 4.2" /></svg>
                 <input
-                  type="email"
+                  type="text"
                   required
                   autoComplete="off"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   placeholder="captain@club.lk"
                   value={username}
                   onChange={e => setUsername(e.target.value)}

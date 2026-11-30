@@ -35,6 +35,15 @@ export const PERMISSIONS = {
   delete_client:          ['super_admin', 'inventory_clerk'],
 } as const
 
+// Staff without a real mailbox are stored as <username>@twb.internal, so the
+// sign-in form accepts either a full email or just the username.
+export const USERNAME_EMAIL_DOMAIN = 'twb.internal'
+
+export function toLoginEmail(input: string): string {
+  const value = input.trim().toLowerCase()
+  return value.includes('@') ? value : `${value}@${USERNAME_EMAIL_DOMAIN}`
+}
+
 export function hasPermission(role: UserRole, permission: keyof typeof PERMISSIONS): boolean {
   return (PERMISSIONS[permission] as readonly string[]).includes(role)
 }
